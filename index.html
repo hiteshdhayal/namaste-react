@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo app</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: grey   ;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 10%;
+        }
+    </style>
+</head>
+<body style="background-color: darkgray;">
+   
+    <div class="container">
+         <h1>Welcome to the Todo App</h1>
+        <div>
+            <input type="text" placeholder="Enter your task" id="todo-input"/>
+            <button id="add-btn" >Add Task</button>
+        </div>
+        <div>
+            <ul id="item-list">
+                
+            </ul>
+        </div>
+    </div>
+    <script >
+        const todoInput= document.getElementById("todo-input")
+        const addBtn= document.getElementById("add-btn")
+
+        const todoItems = document.getElementById("item-list")
+
+        addBtn.addEventListener('click',()=>{
+            const value = todoInput.value
+            if(value==''){
+            alert('please enter a task')
+            return
+            }
+            const delButton = document.createElement('button')
+            delButton.innerText='X'
+             
+            
+            
+            delButton.addEventListener('click',()=>{
+                li.remove()
+            }) 
+
+            const li = document.createElement('li')
+            li.innerText=value;
+              li.appendChild(delButton);
+            todoItems.appendChild(li);
+            todoInput=''
+
+})
+
+
+    </script>
+</body>
+</html>
